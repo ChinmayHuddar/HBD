@@ -1,0 +1,153 @@
+<main class="app-shell">
+  <div class="floating-hearts" aria-hidden="true">
+    <span *ngFor="let heart of [1,2,3,4,5,6,7,8]">♥</span>
+  </div>
+
+  <header class="topbar">
+    <span class="tiny-brand">A LITTLE BIRTHDAY SURPRISE</span>
+    <span class="step-count">{{ page === 'welcome' ? '01' : page === 'balloons' ? '02' : page === 'cake' ? '03' : page === 'roses' ? '04' : page === 'memories' ? '05' : page === 'letter' ? '06' : '07' }} / 07</span>
+  </header>
+
+  <section class="scene" *ngIf="page === 'welcome'">
+    <div class="eyebrow">A day made just for you ✨</div>
+    <h1>Happy Birthday,<br><em>{{ birthdayGirl }}</em>!</h1>
+    <div class="cake-illustration" aria-hidden="true">
+      <div class="garland">✦　♡　✦　♡　✦</div>
+      <div class="cake-top"><span>HBD</span></div>
+      <div class="cake-middle"></div>
+      <div class="cake-bottom"></div>
+      <div class="cake-plate"></div>
+      <div class="sparkle s1">✦</div><div class="sparkle s2">✧</div>
+    </div>
+    <p class="question">Are you excited for what's next?</p>
+    <div class="choice-row">
+      <button class="btn btn-primary yes-btn" [style.transform]="'scale(' + yesScale + ')'" (click)="goTo('balloons')">Yes, let's go! 💗</button>
+      <button class="btn btn-quiet no-btn" [style.transform]="'translate(' + noX + 'px,' + noY + 'px) scale(' + noScale + ')'" (mouseenter)="teaseNo()" (click)="teaseNo()">No</button>
+    </div>
+    <p class="micro-copy">Psst… there's no wrong way to celebrate, but “yes” is more fun.</p>
+  </section>
+
+  <section class="scene" *ngIf="page === 'balloons'">
+    <div class="eyebrow">A little celebration begins</div>
+    <h1 class="section-title">Pop all the balloons!</h1>
+    <p class="subtitle">Tap each balloon to reveal your birthday wish.</p>
+    <div class="balloon-grid">
+      <ng-container *ngFor="let letter of balloonLetters; let i = index">
+        <div class="balloon-slot space-slot" *ngIf="letter === ' '"></div>
+        <button *ngIf="letter !== ' '" class="balloon" [class.popped]="popped.has(i)" [class]="'balloon color-' + (i % 6) + (popped.has(i) ? ' popped' : '')" [disabled]="popped.has(i)" (click)="popBalloon(i)" [attr.aria-label]="'Pop balloon ' + letter">
+          <span *ngIf="!popped.has(i)">{{ letter }}</span>
+          <span *ngIf="popped.has(i)" class="pop-letter">{{ letter }}</span>
+          <i></i>
+        </button>
+      </ng-container>
+    </div>
+    <p class="progress">{{ popped.size }} of {{ balloonCount }} balloons popped</p>
+    <button class="btn btn-primary" [disabled]="!allBalloonsPopped" (click)="goTo('cake')">Continue to your wish <span>→</span></button>
+  </section>
+
+  <section class="scene" *ngIf="page === 'cake'">
+    <div class="eyebrow">Make a wish</div>
+    <h1 class="section-title">One little birthday wish…</h1>
+    <p class="subtitle">Take a deep breath and blow out the candle.</p>
+    <div class="big-cake" [class.extinguished]="candleBlown">
+      <div class="flame" *ngIf="!candleBlown"><span></span></div>
+      <div class="candle"><i></i></div>
+      <div class="icing">♡　HAPPY BIRTHDAY　♡</div>
+      <div class="layer layer-one"></div>
+      <div class="layer layer-two"></div>
+      <div class="plate"></div>
+    </div>
+    <p class="mic-status">{{ micStatus }}</p>
+    <div class="button-pair">
+      <button class="btn btn-primary" (click)="startBlowDetection()" [disabled]="candleBlown">🎤 Blow the candle</button>
+      <button class="btn btn-outline" (click)="blowManually()" [disabled]="candleBlown">Blow it out</button>
+    </div>
+    <button class="text-link" *ngIf="candleBlown" (click)="goTo('roses')">My wish is made — next →</button>
+  </section>
+
+  <section class="scene roses-scene" *ngIf="page === 'roses'">
+    <div class="eyebrow">A little something, just for you</div>
+    <h1 class="section-title">Your Rose Bouquet <span class="rose-title">🌹</span></h1>
+    <p class="subtitle">Because you deserve a whole garden of happiness.</p>
+    <div class="bouquet-stage" aria-label="A bouquet of red roses tied with a ribbon">
+      <div class="bouquet-glow"></div>
+      <div class="bouquet-paper paper-back"></div>
+      <div class="bouquet-stems"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="bouquet-leaves">🌿</div>
+      <div class="rose-heads">
+        <span>🌹</span><span>🌹</span><span>🌹</span><span>🌹</span><span>🌹</span>
+        <span>🌹</span><span>🌹</span><span>🌹</span><span>🌹</span>
+      </div>
+      <div class="bouquet-paper paper-front"></div>
+      <div class="bouquet-ribbon"></div>
+      <div class="bouquet-bow">🎀</div>
+      <div class="rose-sparkle sparkle-left">✧</div><div class="rose-sparkle sparkle-right">✦</div>
+    </div>
+    <div class="rose-notes">
+      <span class="note note-one">Forever yours ♡</span>
+      <span class="note note-two">You make my world beautiful</span>
+      <span class="note note-three">Happy Birthday, Aakanksha!</span>
+      <span class="note note-four">You are my favourite person ♥</span>
+      <span class="note note-five">I'm lucky to have you</span>
+    </div>
+    <p class="rose-caption">A rose for every reason you make life more beautiful.</p>
+    <button class="btn btn-primary" (click)="goTo('memories')">Walk down memory lane →</button>
+  </section>
+
+  <section class="scene memories-scene" *ngIf="page === 'memories'">
+    <div class="eyebrow">The moments that matter</div>
+    <h1 class="section-title">A little memory lane</h1>
+    <p class="subtitle">Add your favourite camera-roll photos and turn them into a keepsake.</p>
+    <label class="upload-button">＋ Add photos from your device
+      <input type="file" accept="image/*" multiple (change)="onPhotosSelected($event)">
+    </label>
+    <div class="memory-roll" *ngIf="photos.length; else emptyMemories">
+      <article class="polaroid" *ngFor="let photo of photos; let i = index">
+        <button class="remove-photo" (click)="removePhoto(i)" aria-label="Remove photo">×</button>
+        <img [src]="photo.url" [alt]="photo.name">
+        <span>{{ photo.name }}</span>
+      </article>
+    </div>
+    <ng-template #emptyMemories>
+      <div class="empty-letter">
+        <div class="stamp">♡</div>
+        <div class="empty-icon">📷</div>
+        <strong>Our favourite little moments</strong>
+        <p>Your photos will appear here like a keepsake photo roll.</p>
+      </div>
+    </ng-template>
+    <p class="photo-note">Photos stay in this browser session; choose as many as you like.</p>
+    <button class="btn btn-primary" (click)="goTo('letter')">A message from my heart →</button>
+  </section>
+
+  <section class="scene letter-scene" *ngIf="page === 'letter'">
+    <div class="eyebrow">A message from my heart</div>
+    <h1 class="section-title">A little note for you</h1>
+    <p class="subtitle">Some things are better said from the heart.</p>
+    <div class="envelope" [class.open]="messageRevealed">
+      <div class="envelope-flap"></div>
+      <div class="letter-paper">
+        <div class="letter-heart">♥</div>
+        <p class="letter-greeting">Dear {{ birthdayGirl }},</p>
+        <p>There's something I wanted to tell you…</p>
+        <p class="letter-sign">With love, always ♡</p>
+      </div>
+    </div>
+    <button class="btn btn-primary reveal-btn" *ngIf="!messageRevealed" (click)="revealMessage()">💌 Reveal my message</button>
+    <div class="message-scroll" *ngIf="messageRevealed">
+      <p>{{ revealedMessage }}</p>
+    </div>
+    <button class="btn btn-primary" *ngIf="messageRevealed" (click)="goTo('final')">One last thing →</button>
+  </section>
+
+  <section class="scene final-scene" *ngIf="page === 'final'">
+    <div class="final-sticker">🐻　🐰</div>
+    <div class="eyebrow">Made with lots of love</div>
+    <h1>Lots of love<br><em>for you, {{ birthdayGirl }}!</em></h1>
+    <p class="subtitle">May your day be full of smiles, surprises and all your favourite things.</p>
+    <div class="final-heart">♥</div>
+    <button class="btn btn-primary" (click)="restart()">Replay your surprise ↻</button>
+  </section>
+
+  <footer class="footer">Made with <span>♥</span> just for {{ birthdayGirl }}</footer>
+</main>
