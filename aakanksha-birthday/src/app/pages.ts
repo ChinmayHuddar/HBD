@@ -189,16 +189,16 @@ export class RosesPage { constructor(public s:BirthdayState){} }
 })
 export class MemoriesPage {
  readonly memoryPhotos=[
-  {url:'/img/img.jpeg',name:'A favorite memory'},
-  {url:'/img/img1.png',name:'A special moment'},
-  {url:'/img/img2.jpg',name:'A day to remember'},
-  {url:'/img/img3.jpeg',name:'A little happiness'},
-  {url:'/img/img4.jpg',name:'One for the scrapbook'},
-  {url:'/img/img5.jpg',name:'A memory to keep'},
-  {url:'/img/img6.jpeg',name:'Good times together'},
-  {url:'/img/img7.jpeg',name:'A lovely moment'},
-  {url:'/img/img8.jpeg',name:'Another happy memory'},
-  {url:'/img/img9.jpeg',name:'A moment worth keeping'},
+  {url:'img/img.jpeg',name:'A favorite memory'},
+  {url:'img/img1.png',name:'A special moment'},
+  {url:'img/img2.jpg',name:'A day to remember'},
+  {url:'img/img3.jpeg',name:'A little happiness'},
+  {url:'img/img4.jpg',name:'One for the scrapbook'},
+  {url:'img/img5.jpg',name:'A memory to keep'},
+  {url:'img/img6.jpeg',name:'Good times together'},
+  {url:'img/img7.jpeg',name:'A lovely moment'},
+  {url:'img/img8.jpeg',name:'Another happy memory'},
+  {url:'img/img9.jpeg',name:'A moment worth keeping'},
  ];
  currentIndex=0;
  get allPhotos(){return [...this.memoryPhotos,...this.s.photos];}

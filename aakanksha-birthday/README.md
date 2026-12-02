@@ -36,6 +36,18 @@ ng build
 
 This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
 
+## Deploying to GitHub Pages
+
+This repository includes a GitHub Actions workflow that builds and deploys the site when changes are pushed to `main`. In the repository's **Settings → Pages**, set the build and deployment source to **GitHub Actions**. You can also start a deployment from the **Actions** tab with **Run workflow**.
+
+Because this app lives in the `HBD` repository, its project Pages URL is:
+
+```text
+https://chinmayhuddar.github.io/HBD/
+```
+
+The account-level URL `https://chinmayhuddar.github.io/` is served by a separate repository named `ChinmayHuddar.github.io`; deploying this project repository does not put the app at that root URL.
+
 ## Running unit tests
 
 To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:

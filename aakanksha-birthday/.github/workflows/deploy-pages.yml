@@ -1,0 +1,61 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "aakanksha-birthday/**"
+      - ".github/workflows/deploy-pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: aakanksha-birthday/package-lock.json
+
+      - name: Install dependencies
+        working-directory: aakanksha-birthday
+        run: npm ci
+
+      - name: Build site
+        working-directory: aakanksha-birthday
+        run: npm run build -- --base-href /HBD/
+
+      - name: Add GitHub Pages route fallback
+        working-directory: aakanksha-birthday
+        run: cp dist/aakanksha-birthday/browser/index.html dist/aakanksha-birthday/browser/404.html
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: aakanksha-birthday/dist/aakanksha-birthday/browser
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

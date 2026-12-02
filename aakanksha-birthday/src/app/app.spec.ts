@@ -73,17 +73,17 @@ describe('App', () => {
 
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelectorAll('.memory-slide img')).toHaveLength(1);
-    expect(compiled.querySelector('.memory-slide img')?.getAttribute('src')).toBe('/img/img.jpeg');
+    expect(compiled.querySelector('.memory-slide img')?.getAttribute('src')).toBe('img/img.jpeg');
     expect(compiled.querySelector('.carousel-count')?.textContent).toContain('1 / 10');
 
     compiled.querySelector<HTMLButtonElement>('.carousel-arrow.next')?.click();
     fixture.detectChanges();
-    expect(compiled.querySelector('.memory-slide img')?.getAttribute('src')).toBe('/img/img1.png');
+    expect(compiled.querySelector('.memory-slide img')?.getAttribute('src')).toBe('img/img1.png');
     expect(compiled.querySelector('.carousel-count')?.textContent).toContain('2 / 10');
 
     compiled.querySelector<HTMLButtonElement>('.carousel-arrow.previous')?.click();
     fixture.detectChanges();
-    expect(compiled.querySelector('.memory-slide img')?.getAttribute('src')).toBe('/img/img.jpeg');
+    expect(compiled.querySelector('.memory-slide img')?.getAttribute('src')).toBe('img/img.jpeg');
   });
 
   it('should render a full rose bouquet and the good-friends message', async () => {
