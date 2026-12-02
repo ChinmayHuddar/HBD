@@ -40,11 +40,11 @@ This will compile your project and store the build artifacts in the `dist/` dire
 
 This repository deploys the app at `https://chinmayhuddar.github.io/HBD/` using GitHub Pages' branch-based publishing; it does not use a GitHub Actions workflow.
 
-1. Run `npm run build:pages` from this project directory. It creates the static site in the repository's `docs/` folder.
-2. Commit and push the updated `docs/` folder to `main`.
-3. In the repository's **Settings → Pages**, select **Deploy from a branch**, choose `main`, and choose `/docs` as the folder.
+1. Run `npm run build:pages` from this project directory. It builds the app and copies `index.html`, the JavaScript/CSS bundles, and images to the repository root.
+2. Commit and push the generated root files to `main`.
+3. In the repository's **Settings → Pages**, select **Deploy from a branch**, choose `main`, and choose `/(root)` as the folder.
 
-GitHub Pages serves `docs/index.html` at `/HBD/`. The `404.html` copy also lets Angular routes load on direct visits. The account-root URL `https://chinmayhuddar.github.io/` is separate and is not served by this `HBD` repository.
+GitHub Pages requires `index.html` at the selected publishing root; `index.js` is not an entry point for Pages. The generated `404.html` copy also lets Angular routes load on direct visits. The account-root URL `https://chinmayhuddar.github.io/` is separate and is not served by this `HBD` repository.
 
 ## Running unit tests
 

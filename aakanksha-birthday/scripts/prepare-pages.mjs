@@ -1,13 +1,20 @@
-import { cpSync, copyFileSync, mkdirSync, rmSync } from 'node:fs';
+import { cpSync, copyFileSync, readdirSync, rmSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const projectDirectory = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const repositoryDirectory = resolve(projectDirectory, '..');
 const buildDirectory = resolve(projectDirectory, 'dist/aakanksha-birthday/browser');
-const pagesDirectory = resolve(repositoryDirectory, 'docs');
 
-rmSync(pagesDirectory, { recursive: true, force: true });
-mkdirSync(pagesDirectory, { recursive: true });
-cpSync(buildDirectory, pagesDirectory, { recursive: true });
-copyFileSync(resolve(pagesDirectory, 'index.html'), resolve(pagesDirectory, '404.html'));
+for (const name of readdirSync(repositoryDirectory)) {
+  if (/^(main|styles|chunk)-.*\.(js|css)$/.test(name)) {
+    rmSync(resolve(repositoryDirectory, name), { force: true });
+  }
+}
+
+for (const name of readdirSync(buildDirectory)) {
+  rmSync(resolve(repositoryDirectory, name), { recursive: true, force: true });
+}
+
+cpSync(buildDirectory, repositoryDirectory, { recursive: true });
+copyFileSync(resolve(repositoryDirectory, 'index.html'), resolve(repositoryDirectory, '404.html'));
