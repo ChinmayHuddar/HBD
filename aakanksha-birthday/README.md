@@ -38,7 +38,7 @@ This will compile your project and store the build artifacts in the `dist/` dire
 
 ## Deploying to GitHub Pages
 
-This repository includes a GitHub Actions workflow that builds and deploys the site when changes are pushed to `main`. In the repository's **Settings → Pages**, set the build and deployment source to **GitHub Actions**. You can also start a deployment from the **Actions** tab with **Run workflow**.
+The repository includes a root-level GitHub Actions workflow (`.github/workflows/deploy-pages.yml`) that builds and deploys the site when changes are pushed to `main`. In the repository's **Settings → Pages**, set the build and deployment source to **GitHub Actions**. You can also start a deployment from the **Actions** tab with **Run workflow**.
 
 Because this app lives in the `HBD` repository, its project Pages URL is:
 
