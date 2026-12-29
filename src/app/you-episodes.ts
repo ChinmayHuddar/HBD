@@ -1,0 +1,81 @@
+import { ShowEpisode } from './show-types';
+
+export const YOU_EPISODES: ShowEpisode[] = [
+  {
+    id: 'episode-01',
+    number: 1,
+    title: 'Most Sexy Photo',
+    description: 'The sparkle, the laugh, and the kind of joy that turns any camera roll into a highlight reel.',
+    image: 'private-media/you/episode-01.jpg',
+  },
+  {
+    id: 'episode-02',
+    number: 2,
+    title: 'My Best Photo of You',
+    description: 'An old-school little portrait held in my hand: tiny photo, huge keepsake energy.',
+    image: 'private-media/you/episode-02.jpg',
+  },
+  {
+    id: 'episode-03',
+    number: 3,
+    title: 'The Innocent You',
+    description: 'A flower-crowned little Soukhya, all smiles—the very first episode of the person we celebrate today.',
+    image: 'private-media/you/episode-03.jpg',
+  },
+  {
+    id: 'episode-04',
+    number: 4,
+    title: 'The Naughty Version',
+    description: 'That over-the-shoulder grin says the mischief was planned, and the photo was absolutely worth it.',
+    image: 'private-media/you/episode-04.jpg',
+  },
+  {
+    id: 'episode-05',
+    number: 5,
+    title: 'Where I Find You Weirdly Hot',
+    description: 'The glasses, the knowing smile, and a close-up that deserves its own poster.',
+    image: 'private-media/you/episode-05.jpg',
+  },
+  {
+    id: 'episode-06',
+    number: 6,
+    title: 'Where I Would Wife You',
+    description: 'That warm smile and confident pose earn the honorary title—in our very unserious best-friend universe.',
+    image: 'private-media/you/episode-06.jpg',
+  },
+  {
+    id: 'episode-07',
+    number: 7,
+    title: 'Your Triple Chin',
+    description: 'A low camera angle, a very serious face, and proof the best snapshots are the ones we can laugh about.',
+    image: 'private-media/you/episode-07.jpg',
+  },
+  {
+    id: 'episode-08',
+    number: 8,
+    title: 'A Candid I Love the Most',
+    description: 'Mid-bite, mid-thought, fully yourself—exactly the kind of unplanned frame that means the most.',
+    image: 'private-media/you/episode-08.jpg',
+  },
+  {
+    id: 'episode-09',
+    number: 9,
+    title: 'Best Photo I Have',
+    description: 'A quiet, cinematic frame in deep red and gold—one of those pictures that stops the scroll.',
+    image: 'private-media/you/episode-09.jpg',
+  },
+  {
+    id: 'episode-10',
+    number: 10,
+    title: 'Cluelessly Free Because You’re With Me',
+    description: 'That delightfully unfiltered expression—because you never have to perform when you’re with me.',
+    image: 'private-media/you/episode-10.jpg',
+  },
+  {
+    id: 'episode-11',
+    number: 11,
+    title: 'How I Dream You',
+    description: 'A graceful blue-sari moment, framed by the staircase—effortless, elegant, unmistakably you.',
+    image: 'private-media/you/episode-11.jpg',
+  },
+];

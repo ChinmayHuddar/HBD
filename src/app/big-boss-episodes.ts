@@ -1,0 +1,28 @@
+import { ShowEpisode } from './show-types';
+
+export const BIG_BOSS_EPISODES: ShowEpisode[] = [
+  { id: 'episode-01', number: 1, title: 'Sneaky Cheeky', description: 'A tiny sneak, a quick grin, and another perfectly mischief-coded Soukhya moment.', video: 'private-media/big-boss/sneaky-cheeky.mp4', videoRotation: 90 },
+  { id: 'episode-02', number: 2, title: 'Step Mom', description: 'One dramatic scene from the Big Boss archive, captured exactly as it happened.', video: 'private-media/big-boss/step-mom.mp4', videoRotation: 90 },
+  { id: 'episode-03', number: 3, title: 'Tantrums', description: 'The famous low-stakes tantrum episode—maximum expression, minimum patience.', video: 'private-media/big-boss/tantrums.mp4', videoRotation: 90 },
+  { id: 'episode-04', number: 4, title: 'Trip Ke Baad', description: 'The post-trip replay: tired, happy, and somehow still ready for another story.', video: 'private-media/big-boss/trip-ke-baad.mp4' },
+  { id: 'episode-05', number: 5, title: 'Beghar Badak', description: 'The beghar badak era: a little lost, very unserious, and completely unforgettable.', video: 'private-media/big-boss/beghar-badak.mp4', videoRotation: 90 },
+  { id: 'episode-06', number: 6, title: 'Chubby Cheeks', description: 'A close-up archive of the cheeks we never stop teasing—and secretly adore.', video: 'private-media/big-boss/chubby-cheeks.mp4' },
+  { id: 'episode-07', number: 7, title: 'Cocain', description: 'A dramatic name for an equally dramatic moment in the Big Boss collection.', video: 'private-media/big-boss/cocain.mp4', videoRotation: 90 },
+  { id: 'episode-08', number: 8, title: 'Cribbing on Chinmay', description: 'The dedicated episode where the complaint department opens for Chinmay.', video: 'private-media/big-boss/cribbing-on-chinmay.mp4' },
+  { id: 'episode-09', number: 9, title: 'Cute', description: 'One of the simplest titles for one of the hardest moments to stay calm through.', video: 'private-media/big-boss/cute.mp4', videoRotation: 90 },
+  { id: 'episode-10', number: 10, title: 'Desi Painter', description: 'A colorful desi-painter moment with enough personality for a full poster.', video: 'private-media/big-boss/desi-painter.mp4', videoRotation: 90 },
+  { id: 'episode-11', number: 11, title: 'Glasshour', description: 'The glasshour clip—soft light, dramatic timing, and a look worth replaying.', video: 'private-media/big-boss/glasshour.mp4', videoRotation: 90 },
+  { id: 'episode-12', number: 12, title: 'Goa Gift', description: 'A Goa surprise that somehow became a memory, a gift, and a running joke.', video: 'private-media/big-boss/goa-gift.mp4' },
+  { id: 'episode-13', number: 13, title: 'Joey Don’t Sharing', description: 'The Joey rule, upgraded for real life: no sharing when the scene gets serious.', video: 'private-media/big-boss/joey-dont-sharing.mp4', videoRotation: 90 },
+  { id: 'episode-14', number: 14, title: 'Jolly Molly', description: 'A jolly, chaotic Molly-style moment that never stays ordinary for long.', video: 'private-media/big-boss/jolly-molly.mp4', videoRotation: 90 },
+  { id: 'episode-15', number: 15, title: 'Manda Badak', description: 'The manda badak mood arrives—with maximum expression and no explanation needed.', video: 'private-media/big-boss/manda-badak.mp4', videoRotation: 90 },
+  { id: 'episode-16', number: 16, title: 'No Missy', description: 'A firm no-missy moment, delivered with full confidence and perfect timing.', video: 'private-media/big-boss/no-missy.mp4' },
+  { id: 'episode-17', number: 17, title: 'Obsessed', description: 'The obsessed clip—one of those moments that knows exactly what it is doing.', video: 'private-media/big-boss/obssed.mp4', videoRotation: 90 },
+  { id: 'episode-18', number: 18, title: 'Pissed', description: 'A properly pissed-off reaction captured in high definition and saved forever.', video: 'private-media/big-boss/pissed.mp4', videoRotation: 90 },
+  { id: 'episode-19', number: 19, title: 'Rainy Moody', description: 'Rain, mood, and one cinematic expression that makes the whole scene work.', video: 'private-media/big-boss/rainy-moody.mp4' },
+  { id: 'episode-20', number: 20, title: 'Reelle', description: 'The reel-worthy version of a moment that feels too good to stay in the drafts.', video: 'private-media/big-boss/reeelle.mp4' },
+  { id: 'episode-21', number: 21, title: 'Rose for Me', description: 'A rose, a reaction, and the little gesture that says more than the caption could.', video: 'private-media/big-boss/rose-for-me.mp4', videoRotation: 90 },
+  { id: 'episode-22', number: 22, title: 'Salon Treatment', description: 'Salon-day content with an audience of one—patiently watching every little detail.', video: 'private-media/big-boss/salon-treatment.mp4', videoRotation: 90 },
+  { id: 'episode-23', number: 23, title: 'Slomo Gym', description: 'The gym moment in slow-motion, serving drama even when nobody asked for it.', video: 'private-media/big-boss/slomo-gym.mp4' },
+  { id: 'episode-24', number: 24, title: 'Wallpaper', description: 'The wallpaper episode—the frame that made us want to keep it on the screen forever.', video: 'private-media/big-boss/1.-wallpaper.mp4', videoRotation: 90 },
+];
